@@ -1,0 +1,63 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <time.h>
+
+// Function to print a simple ASCII banner
+void print_banner() {
+    printf("=====================================\n");
+    printf("   🎉 WELCOME TO HACKTOBERFEST 2025 🎉\n");
+    printf("=====================================\n");
+}
+
+// Function to get current date & time as string
+void get_time_string(char *buffer, size_t size) {
+    time_t t;
+    struct tm *info;
+    time(&t);
+    info = localtime(&t);
+    strftime(buffer, size, "%Y-%m-%d %H:%M:%S", info);
+}
+
+// Function to save greeting log
+void save_to_log(const char *name) {
+    FILE *file = fopen("greetings.log", "a");
+    if (!file) {
+        perror("Error opening greetings.log");
+        return;
+    }
+
+    char time_str[64];
+    get_time_string(time_str, sizeof(time_str));
+    fprintf(file, "[%s] Greeted: %s\n", time_str, name);
+    fclose(file);
+}
+
+int main() {
+    char name[100];
+
+    print_banner();
+    printf("Enter your name: ");
+    if (fgets(name, sizeof(name), stdin) == NULL) {
+        printf("Error reading name.\n");
+        return 1;
+    }
+
+    // Remove newline from name
+    name[strcspn(name, "\n")] = 0;
+
+    if (strlen(name) == 0) {
+        printf("No name entered. Exiting.\n");
+        return 0;
+    }
+
+    printf("\nHello, %s! 👋\n", name);
+    printf("You're part of the open-source spirit this Hacktoberfest!\n");
+
+    save_to_log(name);
+
+    printf("\nYour greeting has been saved to greetings.log ✅\n");
+    printf("Thank you for contributing to Hacktoberfest 2025!\n");
+
+    return 0;
+}
